@@ -1,0 +1,36 @@
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# 编辑器
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# 私有密钥与本地配置
+*.key
+*.pem
+*.p12
+*.pfx
+keys/
+private/
+.env
+.env.*
+
+# 临时文件
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+manifest.json.tmp
+revocations.json.tmp

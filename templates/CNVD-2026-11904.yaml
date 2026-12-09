@@ -1,0 +1,31 @@
+id: CNVD-2026-11904
+info:
+  name: Nginx 反向代理配置不当导致内部状态页泄露
+  author: sentinel-sec
+  severity: medium
+  description: 只读请求 /nginx_status 检查是否返回 Active connections 统计响应，无任何写操作。
+  remediation: 在 nginx.conf 中为 stub_status 块添加 allow 127.0.0.1; deny all; 访问控制。
+  tags:
+    - cnvd
+    - middleware
+    - nginx
+    - misconfiguration
+sentinel:
+  schema-version: "1"
+  version: 1.1.0
+  status: published
+  category: Misconfiguration
+  verification: safe-active
+  risk: low
+  max-requests: 2
+  timeout: 8s
+  public-eligible: true
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/nginx_status"
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "Active connections"
