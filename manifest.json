@@ -1,66 +1,8 @@
 {
   "version": "v2026.12.13",
-  "publishedAt": "2026-12-13T03:51:50Z",
-  "signature": "758a83d4083e5496288a31de8ccf29e47a07582b899617eb3c35ec141b4fd9531fb5e82220dbfca6cf461b4df12f20b86a428ba8da73a2fcf95e76b22a9fba08",
+  "publishedAt": "2026-12-13T03:52:46Z",
+  "signature": "07208ee189c169a0d5ce7cf159fa49e0cffd35781ec8b8853390c3bd3c89104f88f5d918c4fe37ccf8c34437ee762e6cbbde385000ea5c141caefe8411706c07",
   "rules": [
-    {
-      "id": "CVE-2026-42108",
-      "name": "Apache Airflow Webserver 版本指纹与未修复区间识别",
-      "vulnerabilityId": "CVE-2026-42108",
-      "severity": "critical",
-      "category": "Component",
-      "verification": "passive",
-      "version": "1.0.0",
-      "status": "published",
-      "yamlContent": "id: CVE-2026-42108\n\ninfo:\n  name: Apache Airflow Webserver 版本指纹与未修复区间识别\n  author: sentinel-poc-developer-agent\n  severity: critical\n  description: |\n    通过只读访问登录页静态响应头与前端版本号标识，确认 Apache Airflow 是否处于受影响版本范围。\n  reference:\n    - https://lists.apache.org/thread/airflow-42108\n  classification:\n    cve-id: CVE-2026-42108\n  tags:\n    - cve\n    - airflow\n    - passive\n\nsentinel:\n  schema-version: \"1\"\n  status: candidate\n  category: Component\n  verification: passive\n  risk: low\n  max-requests: 2\n  timeout: 5s\n  public-eligible: true\n\nhttp:\n  - method: GET\n    path:\n      - \"{{BaseURL}}/login/\"\n    matchers-condition: and\n    matchers:\n      - type: status\n        status:\n          - 200\n      - type: word\n        part: body\n        words:\n          - \"Airflow\"\n      - type: regex\n        part: body\n        regex:\n          - \"v2\\.(9\\.[0-9]+|10\\.[0-2])\"",
-      "previousYamlContent": "id: CVE-2026-42108\n\ninfo:\n  name: Apache Apache Airflow Webserver 版本指纹与未修复区间识别\n  author: sentinel-poc-developer-agent\n  severity: critical\n  description: |\n    通过只读访问登录页静态响应头与前端版本号标识，确认 Apache Airflow 是否处于受影响版本范围。\n  reference:\n    - https://lists.apache.org/thread/airflow-42108\n  classification:\n    cve-id: CVE-2026-42108\n  tags:\n    - cve\n    - airflow\n    - passive\n\nsentinel:\n  schema-version: \"1\"\n  status: candidate\n  category: Component\n  verification: passive\n  risk: low\n  max-requests: 3\n  timeout: 5s\n  public-eligible: true\n\nhttp:\n  - method: GET\n    path:\n      - \"{{BaseURL}}/login/\"\n    matchers-condition: and\n    matchers:\n      - type: status\n        status:\n          - 200\n      - type: word\n        part: body\n        words:\n          - \"Airflow\"\n      - type: regex\n        part: body\n        regex:\n          - \"v2\\.(9\\.[0-9]+|10\\.[0-2])\"",
-      "sha256": "cfcc17bb5fa57ae4d1e8602bcc3daf111e2477909398d5f590696d5f1dd5cf3a",
-      "approvedSha256": "cfcc17bb5fa57ae4d1e8602bcc3daf111e2477909398d5f590696d5f1dd5cf3a",
-      "approvedBy": "陈审核 (Reviewer)",
-      "approvedAt": "2026-12-13 11:51",
-      "publishedCommit": "a5f596dc4d24a341144b35cb25da43985d1b25a9",
-      "publishedAt": "2026-12-13 11:51",
-      "publishedBy": "林发布 (Publisher)",
-      "author": "POC Developer Agent",
-      "sourceOrigin": "CISA KEV + Apache Advisory",
-      "license": "Apache-2.0",
-      "publicEligible": true,
-      "validationReport": {
-        "yamlSyntaxOk": true,
-        "schemaOk": true,
-        "staticSafetyOk": true,
-        "sandboxTested": true,
-        "sandboxTarget": "sandbox-airflow-2.10.2.internal:8080 (无公网出口)",
-        "falsePositiveRisk": "low",
-        "notes": "在隔离靶场 2.10.2 精准命中，2.10.3 未误报，单次请求耗时 34ms。"
-      },
-      "reviewHistory": [
-        {
-          "timestamp": "2026-12-13 11:51",
-          "actor": "林发布 (Publisher)",
-          "action": "人工发布至 GitHub",
-          "comment": "已签发至 sentinel-poc-public (commit 55e2c59)"
-        },
-        {
-          "timestamp": "2026-12-13 11:51",
-          "actor": "陈审核 (Reviewer)",
-          "action": "审核通过 (等待发布)",
-          "comment": "审核通过，用于真实签名发布验证"
-        },
-        {
-          "timestamp": "2026-12-08 11:32",
-          "actor": "Validator Agent",
-          "action": "隔离验证通过",
-          "comment": "静态策略与沙箱靶场验证完成，已提交人工审核队列。"
-        },
-        {
-          "timestamp": "2026-12-08 11:28",
-          "actor": "POC Developer Agent",
-          "action": "生成候选规则",
-          "comment": "依据 Apache 官方公告构造被动登录页版本指纹规则。"
-        }
-      ]
-    },
     {
       "id": "CVE-2026-38412",
       "name": "Apache Tomcat 静态资源路径遍历版本指纹检测",
